@@ -1,0 +1,80 @@
+{
+  "manifestVersion": 2,
+  "id": "expert-prompt-optimizer",
+  "name": "Expert Prompt Optimizer",
+  "version": "0.1.0",
+  "description": "专家思维提示词优化器：独立专家思想包动态加载、Worktree 上下文采集、结构化法则溯源与多流派对比。",
+  "license": "MIT",
+  "engines": {
+    "orca": ">=1.4.274"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "dist/worker.mjs",
+  "capabilities": [
+    { "kind": "storage:own" },
+    { "kind": "settings:own" },
+    { "kind": "secrets:own" },
+    { "kind": "workspace:read" },
+    { "kind": "agent:read" },
+    { "kind": "terminal:send" }
+  ],
+  "contributes": {
+    "settings": [
+      {
+        "key": "baseUrl",
+        "type": "string",
+        "default": "https://api.openai.com/v1",
+        "title": "OpenAI-Compatible Base URL",
+        "description": "默认 https://api.openai.com/v1，也支持任意 OpenAI 兼容聚合站或本地 http://127.0.0.1:11434/v1（公网必须使用 https://）。"
+      },
+      {
+        "key": "model",
+        "type": "string",
+        "default": "gpt-6.2-sol",
+        "title": "Model Name",
+        "description": "执行提示词优化的模型 ID，例如 gpt-6.2-sol、claude-sonnet-5-6、deepseek-flash、kimi-k3.2-flash。"
+      },
+      {
+        "key": "targetModel",
+        "type": "string",
+        "default": "Claude Code",
+        "title": "Default Target Agent / Model",
+        "description": "优化后的提示词主要投递给哪个目标工具或模型（可选）。"
+      },
+      {
+        "key": "expertsDir",
+        "type": "string",
+        "default": "",
+        "title": "Custom Experts Directory",
+        "description": "可选：指定本地 experts/ 目录的绝对路径。留空时自动扫描仓库或插件内置 experts/。"
+      }
+    ],
+    "commands": [
+      {
+        "id": "expert-prompt-optimizer.open",
+        "title": "Prompt Optimizer: Open Panel",
+        "when": "global"
+      },
+      {
+        "id": "expert-prompt-optimizer.reloadExperts",
+        "title": "Prompt Optimizer: Reload Experts",
+        "when": "global"
+      },
+      {
+        "id": "expert-prompt-optimizer.loadClipboard",
+        "title": "Prompt Optimizer: Load Clipboard into Panel",
+        "when": "global"
+      }
+    ],
+    "panels": [
+      {
+        "id": "optimizer",
+        "title": "Prompt Optimizer",
+        "icon": "lightbulb",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ]
+  }
+}

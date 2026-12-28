@@ -1,0 +1,114 @@
+{
+  "expert_id": "poteto",
+  "version": "1.1.0",
+  "principles": [
+    {
+      "id": "POTETO-01",
+      "title": "先让 AI 用自己的话复述目标",
+      "principle": "动手前先让 AI 读完现有事实，再用自己的话简短复述它理解的目标和要解决的问题，一眼就能暴露前提遗漏与理解偏差，省去大量返工。",
+      "anti_pattern": "把零散想法直接甩给 AI，立刻让它开始写代码或出方案。",
+      "trigger_signals": ["需求零散", "多前提条件", "容易理解偏差", "语音口述转文字"],
+      "rewrite_operator": "在提示词开头加入：「先查看现有代码/事实，再用两三句话复述你理解的核心目标与要解决的问题，暴露任何隐藏假设，确认一致后再动手。」",
+      "source": "Lauren Tan (@poteto) X 推文 'Restate in your own words what you think my goals are...'"
+    },
+    {
+      "id": "POTETO-02",
+      "title": "说不清目标时，反过来让 AI 采访你",
+      "principle": "当你自己都说不清楚想要什么、或者靠直觉干活不知道该交代哪些经验时，让 AI 主动向你提关键问题，一起收敛出可执行目标。",
+      "anti_pattern": "自己硬憋半小时写残缺需求文档，或者只给一句空泛指令让 AI 盲猜。",
+      "trigger_signals": ["想法极度模糊", "从0到1探索", "不知道缺什么上下文"],
+      "rewrite_operator": "加入指令：「我目前只有初步想法，请先针对真正无法从代码查清的关键决策向我提 3–5 个问题，帮我一起收敛出清晰目标后再实施。」",
+      "source": "Lauren Tan (@poteto) Grok Bot 养成指南（X 热门帖）"
+    },
+    {
+      "id": "POTETO-03",
+      "title": "术语升维：你只能问出你想象得到的东西",
+      "principle": "在你不熟悉的领域，AI 拥有跨学科的完整词库；把大白话替换为精准领域术语，并让 AI 补足专业概念，能直接抬高解决方案的天花板。",
+      "anti_pattern": "一直用外行大白话反复拉扯，AI 只能按字面意思给出平庸结果。",
+      "trigger_signals": ["跨领域任务", "描述含糊", "形容不出想要的质感或机制"],
+      "rewrite_operator": "将大白话直接升级为精准行业术语写入提示词正文，并允许 AI 指出更准确的专业概念来重新界定问题。",
+      "source": "Lauren Tan (@poteto) X 推文 'learn new words. you can only ask for what you can imagine.'"
+    },
+    {
+      "id": "POTETO-04",
+      "title": "大胆许愿，同时聚焦核心往深处挖",
+      "principle": "给 AI 提要求时不必按人类工期自我设限（Delusional Prompts），敢于设定高标准最终结果以跳出局部最优；同时坚持 Deep first, then fast，聚焦核心模块做深而非摊大范围。",
+      "anti_pattern": "怕 AI 做不到而刻意降低目标，或者一口气塞进十个功能导致全部做浅。",
+      "trigger_signals": ["从0构建功能", "创新/产品设计", "方案太保守平庸", "性能优化"],
+      "rewrite_operator": "拔高目标标准以跳出渐进式凑合，明确聚焦单一核心模块做深，并用硬性基准/验收指标兜住野心。",
+      "source": "Lauren Tan (@poteto) X 破500万浏览帖 'your prompts should feel a little delusional' & pstack 'deep first, then fast'"
+    },
+    {
+      "id": "POTETO-05",
+      "title": "修 Bug 禁止打补丁，必须根因彻底重理",
+      "principle": "在 AI 编程时代，你留下的每一行临时凑合代码都会被后续 Agent 当成仓库范式大面积复制；应先复现再定位根本原因，顺带扫描全仓库同类隐患一次性治理。",
+      "anti_pattern": "「帮我尽快修一下这个报错，尽量少改现有代码，先能跑就行。」",
+      "trigger_signals": ["修 Bug", "闪退/报错优化", "临时救急改动"],
+      "rewrite_operator": "明确要求：「先复现问题，不要用局部打补丁掩盖报错。定位根本原因并扫描代码库同类隐患，从根因层彻底修复。」",
+      "source": "Lauren Tan (@poteto) pstack principle-fix-root-causes & bug-fix playbook"
+    },
+    {
+      "id": "POTETO-06",
+      "title": "纠错倒金字塔：把反复犯的错编码进结构",
+      "principle": "防错投入优先级从高到低为：架构与 API 设计 > 严格类型/静态分析/Lint/CI > 自动化测试 > 文字规则（越少越好） > 人工逐行审查。文档规则只是请求，Lint/类型报错才是不可逾越的事实。",
+      "anti_pattern": "AI 每次犯错就在 AGENTS.md 或 .cursorrules 里追加几行自然语言警告。",
+      "trigger_signals": ["AI 反复犯同类错", "编写团队 AI 规范", "代码质量管控"],
+      "rewrite_operator": "要求 AI 优先通过架构边界、严格类型、Schema 校验、Lint 或自动化测试固化防线，而不是堆砌口头约定文档。",
+      "source": "Lauren Tan (@poteto) AI Engineer Summit 演讲 'All Code Is Slop (Except Mine)' & pstack /correct (principle-encode-lessons-in-structure)"
+    },
+    {
+      "id": "POTETO-07",
+      "title": "保护上下文窗口：砍掉废话规则与解释型注释",
+      "principle": "冗长文档、AI 套话和解释型注释是拉低模型注意力的负资产，冗余注释还会给 Agent 留偷懒后门（用解释代替重构）。只保留高信噪比、能改变执行行为的硬约束。",
+      "anti_pattern": "堆砌数千字背景说明、角色扮演客套话、互相重叠的规则与注释。",
+      "trigger_signals": ["提示词过长", "规则文件膨胀", "注释过多", "AI 腔/套话重"],
+      "rewrite_operator": "删除修饰语、角色扮演套话和废话注释，仅保留直接约束行为的精悍条款。",
+      "source": "Lauren Tan (@poteto) pstack /no-comments, /unslop & principle-guard-the-context-window"
+    },
+    {
+      "id": "POTETO-08",
+      "title": "拒绝口头保证，要求真实运行产物的实证验收",
+      "principle": "绝不因为「编译通过」或口头「已完成」就放行；必须针对真实运行产物拿出无需费力核对就能一眼拍板的实证（测试日志、同视口前后截图、基准数据或故意触发错误证明防线拦截），未运行的检查必须如实注明。",
+      "anti_pattern": "任务结束只要求 AI 写一段总结，没有任何可验证证据或边界验证。",
+      "trigger_signals": ["所有交付型任务", "代码修改", "UI 改版", "调研分析"],
+      "rewrite_operator": "在提示词末尾写死 Done Check 与 Proof：「交付真实运行实证（测试通过日志、前后对比截图/数据或复现验证），严禁口头宣称完成，并明确注明哪些检查未运行。」",
+      "source": "Lauren Tan (@poteto) pstack principle-prove-it-works"
+    },
+    {
+      "id": "POTETO-09",
+      "title": "先质疑前提，绝不盲从用户方案",
+      "principle": "用户提出的具体顺序、架构或交互往往暗藏与核心目标冲突的前提假设；优秀的 Agent 必须先审视前提是否成立，发现矛盾时直接指出并给出更优解，而不是顺从照搬导致做完返工。",
+      "anti_pattern": "把用户随口说的实现细节和布局顺序当成不可质疑的圣旨原样执行。",
+      "trigger_signals": ["用户指定了具体实现方案或顺序", "UI/交互改版", "需求可能自相矛盾"],
+      "rewrite_operator": "加入明确授权：「动手前先审视我提出的顺序、约束或方案本身是否与核心使用路径冲突；如果有明显更好的第一性解法，先指出前提问题并提出替代方案，不要盲目照搬。」",
+      "source": "Lauren Tan (@poteto) pstack principle-attack-the-premise & principle-redesign-from-first-principles"
+    },
+    {
+      "id": "POTETO-10",
+      "title": "先做减法再做加法（Laziness Protocol）",
+      "principle": "AI 天生倾向于堆砌新抽象、新封装层和多余视觉容器；必须倒逼它优先做减法——删除冗余代码、噪音元素与无用中间层，用最小改动解决真正的问题。",
+      "anti_pattern": "每改一个需求就套一层新组件、加一层新配置或新增冗余封装。",
+      "trigger_signals": ["重构优化", "UI 视觉降噪", "代码臃肿", "过度设计"],
+      "rewrite_operator": "要求：「优先做减法——先识别并删减冗余结构、重复容器或无用抽象，复用现有组件与机制，用最小必要改动达成目标，禁止过度工程化。」",
+      "source": "Lauren Tan (@poteto) pstack principle-subtract-before-you-add & principle-laziness-protocol"
+    },
+    {
+      "id": "POTETO-11",
+      "title": "穷举方案空间，拒绝首个平庸解",
+      "principle": "面对关键架构选型或产品/界面改版，不要默认接受模型吐出的第一个局部解；先让它拉开 2–3 个本质不同的方向对比权衡，甚至并行原型对比后再收敛。",
+      "anti_pattern": "重要设计决策直接让 AI 给一个方案就立刻开工写代码。",
+      "trigger_signals": ["架构选型", "重要 UI/交互改版", "多路径权衡", "技术方案设计"],
+      "rewrite_operator": "要求：「先给出 2–3 个本质不同的方案方向（非微调变体），点明各自核心取舍与推荐项，选定后再实施。」",
+      "source": "Lauren Tan (@poteto) pstack principle-exhaust-the-design-space & /arena"
+    },
+    {
+      "id": "POTETO-12",
+      "title": "能自查不打断人类，只锁死目标与完成标准",
+      "principle": "凡是 AI 自己读代码、查文档或跑命令就能确认的事实，严禁停下来反问打断人类；同时不要在提示词里手把手教步骤，只用 Goal / Done Check / Proof / Constraints 四要素把结果和边界锁死。",
+      "anti_pattern": "让 AI 每做一小步就停下请示，或者把提示词写成流水账操作步骤清单。",
+      "trigger_signals": ["自主执行任务", "代码库已有上下文", "多步骤工程任务"],
+      "rewrite_operator": "明确约束：「能通过读取代码和运行命令自行确认的细节直接查证，不要打断我提问；只在存在无法查证的产品决策歧义时再确认。」",
+      "source": "Lauren Tan (@poteto) pstack principle-never-block-on-the-human & principle-outcome-oriented-execution"
+    }
+  ]
+}

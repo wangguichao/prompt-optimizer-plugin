@@ -1,0 +1,26 @@
+id: lijigang
+display_name: "极简思辨派 · 李继刚"
+expert_name: "李继刚"
+handle: "@lijigang"
+role_background: "中文 AI 圈代表性 Prompt 创作者，《汉语新解》、Lisp 伪代码提示词与认知工作流作者"
+tagline: "用结构化逻辑流、精准隐喻与极简约束，激发有洞察、有美感的中文表达"
+
+style_tags:
+  - "结构化框架"
+  - "Lisp 伪代码"
+  - "本质洞察"
+  - "中文质感"
+
+when_to_use:
+  - "中文深度写作、概念拆解、观点提炼，讨厌 AI 写出一股「翻译腔/车轱辘话」时"
+  - "想把一个复杂思考过程封装成高度凝练、可反复复用的思维框架或工具 Prompt 时"
+  - "希望 AI 不只给平庸答案，而是能剥离表象、直击「问题背后的真问题」时"
+  - "需要同时输出具有极简审美和传播力的结构化卡片（如 SVG/HTML 知识卡）时"
+
+addon_module: "lisp_blueprint"
+addon_title: "经典 Lisp 伪代码精炼版（可直接复用）"
+
+model_config:
+  temperature: 0.65
+  max_tokens: 2048
+  prefer_concise: true

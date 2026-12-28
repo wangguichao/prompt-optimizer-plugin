@@ -1,0 +1,30 @@
+{
+  "name": "prompt-optimizer-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build:core": "pnpm --filter @prompt-optimizer/core build",
+    "build:plugin": "node scripts/build-plugin.mjs",
+    "build": "pnpm build:core && pnpm build:plugin",
+    "typecheck:core": "pnpm --filter @prompt-optimizer/core typecheck",
+    "typecheck:worker": "tsc -p tsconfig.worker.json --noEmit",
+    "typecheck:plugin": "tsc -p packages/orca-plugin/tsconfig.json --noEmit",
+    "typecheck": "pnpm typecheck:core && pnpm typecheck:worker && pnpm typecheck:plugin",
+    "test:core": "pnpm --filter @prompt-optimizer/core test",
+    "test:plugin": "orca plugin test packages/orca-plugin",
+    "test": "pnpm test:core && pnpm test:plugin",
+    "validate:plugin": "orca plugin validate packages/orca-plugin && orca plugin check packages/orca-plugin",
+    "demo": "tsx scripts/demo.ts",
+    "verify:schema-break": "tsx scripts/verify-schema-break.ts",
+    "verify:live": "tsx scripts/verify-live.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "esbuild": "^0.25.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  }
+}

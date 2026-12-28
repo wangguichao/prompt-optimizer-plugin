@@ -1,0 +1,18 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node"],
+    "paths": {
+      "@prompt-optimizer/core": ["./packages/core/src/index.ts"],
+      "orca": ["./packages/orca-plugin/.orca/types/orca/index.d.ts"],
+      "orca/host": ["./packages/orca-plugin/.orca/types/orca-host/index.d.ts"],
+      "orca/worker": ["./packages/orca-plugin/.orca/types/orca-worker/index.d.ts"]
+    }
+  },
+  "include": [
+    "packages/orca-plugin/worker-src/**/*.ts",
+    "packages/orca-plugin/src/protocol.ts",
+    "scripts/**/*.ts"
+  ]
+}
